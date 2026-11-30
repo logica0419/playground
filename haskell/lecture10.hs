@@ -29,11 +29,10 @@ view [fileName] = do
 remove :: [String] -> IO ()
 remove [fileName, numberString] = do
   let number = read numberString
-
   renameIOTx
     fileName
     ( \contents ->
-        let todoTasks = (lines contents)
+        let todoTasks = lines contents
             target = todoTasks !! number
          in unlines $ delete target todoTasks
     )
@@ -41,11 +40,10 @@ remove [fileName, numberString] = do
 bump :: [String] -> IO ()
 bump [fileName, numberString] = do
   let number = read numberString
-
   renameIOTx
     fileName
     ( \contents ->
-        let todoTasks = (lines contents)
+        let todoTasks = lines contents
             target = todoTasks !! number
          in unlines $ target : delete target todoTasks
     )
@@ -54,10 +52,9 @@ renameIOTx :: String -> (String -> String) -> IO ()
 renameIOTx fileName f = do
   contents <- readFile fileName
 
-  let newContents = f contents
-
   (tempName, tempHandle) <- openTempFile "." "temp"
-  hPutStr tempHandle newContents
+  hPutStr tempHandle $ f contents
   hClose tempHandle
+
   removeFile fileName
   renameFile tempName fileName
