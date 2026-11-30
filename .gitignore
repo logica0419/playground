@@ -1,4 +1,4 @@
-*.hi
-*.o
+/haskell/*
+!/haskell/*.hs
 
 .DS_Store
